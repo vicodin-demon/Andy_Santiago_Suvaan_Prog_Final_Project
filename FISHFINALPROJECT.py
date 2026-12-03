@@ -22,7 +22,7 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
             return None,None
 
 
-    return x_list,y_list #sads
+    return x_list,y_list 
 
 
 
