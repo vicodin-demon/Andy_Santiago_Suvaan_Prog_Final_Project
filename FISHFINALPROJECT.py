@@ -38,5 +38,5 @@ def log_data(x):
 
     log_list=[] 
     for i in x: 
-        value=math.log[i]
+        value=math.log(i)
         log_list.append(value)
