@@ -1,3 +1,5 @@
+import math 
+
 def read_func(file): #Reads values from the CSV file, skipping invalid values
     x_list = [] #Fork Length
     y_list=[] #Weight
@@ -18,11 +20,25 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
                 x_list.append(x)
                 y_list.append(y)
 
-    except FileNotFoundError:
-            return None,None
+    except FileNotFoundError: 
+        print("The file does not exist")
+            return 
 
 
     return x_list,y_list 
+
+
+def log_data(x):
+
+    log_list=[]
+    for i in x: 
+        value=math.log[i]
+        log_list.append(value)
+
+
+    
+    
+
 
 
 
