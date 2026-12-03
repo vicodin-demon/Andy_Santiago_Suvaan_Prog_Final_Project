@@ -43,3 +43,16 @@ def train_polynomial_model(X, Y): # Use length as X and weight as Y
     poly_predictions = (X_smooth, Y_smooth)
 
     return poly_predictions
+
+def main(): 
+    # length, weight, loglength, logweight 
+    LENGTH = prepare(length)
+    WEIGHT = prepare(weight)
+    LOGLENGTH = prepare(loglength)
+    LOGWEIGHT = prepare(logweight)
+    log_slope, log_linear_model = train_linear_model(LOGLENGTH,LOGWEIGHT)
+    normal_slope, normal_linear_model = train_linear_model(LENGTH, WEIGHT)
+    POLY_LENGTH, POLY_WEIGHT = train_polynomial_model(LENGTH, WEIGHT)
+    predictions_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, log_linear_model)
+    predictions_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, normal_linear_model)
+    predictions_scatter_graph("Length (mm)", "Weight (g)", POLY_LENGTH, WEIGHT, POLY_WEIGHT)
