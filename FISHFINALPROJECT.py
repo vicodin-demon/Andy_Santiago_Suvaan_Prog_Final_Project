@@ -1,0 +1,28 @@
+def read_func(file): #Reads values from the CSV file, skipping invalid values
+    x_list = [] #Fork Length
+    y_list=[] #Weight
+
+    try:
+        with open(file, "r", newline="") as file:
+            content = csv.reader(file)
+        
+            next(content) #Skips header
+            for row in content:
+                try:
+                    x=float(row[5])
+                    y=float(row[7])
+                except (ValueError): #Skips non-integers
+                    continue
+                if x <= 0 or y <= 0: #Skips negative integers
+                    continue
+                x_list.append(x)
+                y_list.append(y)
+
+    except FileNotFoundError:
+            return None,None
+
+
+    return x_list,y_list
+
+
+
