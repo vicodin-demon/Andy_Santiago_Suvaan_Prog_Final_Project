@@ -22,3 +22,5 @@ def do_density_graph(x_var,data):
     plt.grid(True)
     plt.show()
 
+    print("t")
+
