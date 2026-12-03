@@ -1,7 +1,10 @@
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
+import matplotlib.pyplot as plt
 import math 
+import seaborn as sns
+import csv
 
 def read_func(file): #Reads values from the CSV file, skipping invalid values
     x_list = [] #Fork Length
@@ -25,15 +28,17 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
 
     except FileNotFoundError: 
         print("The file does not exist")
-            return 
+        return [], []
     return x_list,y_list 
 
 def log_data(x): #Taking Log of fork length and weight 
 
     log_list=[] 
     for i in x: 
-        value=math.log[i]
+        value=math.log(i)
         log_list.append(value)
+        
+    return log_list
 
 def prepare(variable): 
     
@@ -77,11 +82,14 @@ def train_polynomial_model(X, Y): # Use length as X and weight as Y
 
     return poly_predictions
   
-def prediction_scatter_graph(label_x,label_y,data_optionx,data_optiony_1var,data_optiony_2var):
+def prediction_scatter_graph(label_x,label_y, x, y, x_line, y_line):
     plt.figure(figsize=(8, 5))
-    plt.scatter(data_optionx, data_optiony_1var,color="green",label="raw data")
-    plt.plot(data_optionx,data_optiony_2var,color="blue",label="predicted data")
+    
+    plt.scatter(x, y,color="green", alpha=0.5, label="raw data")
+    plt.plot(x_line, y_line,color="blue",label='predicted data')
+    
     plt.title(f"{label_y} in function of {label_x}")
+    
     plt.xlabel(label_x)
     plt.ylabel(label_y)
     plt.grid(True)
@@ -101,7 +109,7 @@ def do_density_graph(x_var,data):
 
 def main(): 
     # length, weight, loglength, logweight 
-    length, weight = read_func("RGCT and Drought.Fish.csv")
+    length, weight = read_func("Andy_Santiago_Suvaan_Prog_Final_Project/RGCT and Drought.Fish.csv")
     loglength = log_data(length)
     logweight = log_data(weight)
     
@@ -114,12 +122,12 @@ def main():
     normal_slope, normal_linear_model = train_linear_model(LENGTH, WEIGHT)
     POLY_LENGTH, POLY_WEIGHT = train_polynomial_model(LENGTH, WEIGHT)
     
-    predictions_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, log_linear_model)
-    predictions_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, normal_linear_model)
-    predictions_scatter_graph("Length (mm)", "Weight (g)", POLY_LENGTH, WEIGHT, POLY_WEIGHT)
-
+    prediction_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, LOGLENGTH, log_linear_model)
+    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, LENGTH, normal_linear_model)
+    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, POLY_LENGTH, POLY_WEIGHT)
     
     do_density_graph("Length (mm)", LENGTH)
     do_density_graph("Weight (g)", WEIGHT)
 
     ## Output Function ##
+main()
