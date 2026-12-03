@@ -23,10 +23,7 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
     except FileNotFoundError: 
         print("The file does not exist")
             return 
-
-
     return x_list,y_list 
-
 
 def log_data(x): #Taking Log of fork length and weight 
 
@@ -34,11 +31,3 @@ def log_data(x): #Taking Log of fork length and weight
     for i in x: 
         value=math.log[i]
         log_list.append(value)
-
-
-    
-    
-
-
-
-
