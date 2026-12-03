@@ -14,19 +14,21 @@ def prepare(variable):
 
 def train_linear_model(X, Y): # Use log(length) as X and log(weight) as Y
 
-    """ Use two numpy arrays to train a linear regression, which allows to calculate the slope and intercept, as well as a predictions model that can be plotted """
+    """ Use two numpy arrays to train a linear regression, which allows to calculate the slope, as well as a predictions model that can be plotted """
     
     model = LinearRegression()
     model.fit(X, Y) # This makes the model learn on X and Y
 
+    m  = float(model.coef_[0][0])
+
     linear_predictions = model.predict(X) 
     # Making a predictions model that can be used to plot the linear regression
 
-    return linear_predictions 
+    return (m,linear_predictions) 
 
 def train_polynomial_model(X, Y): # Use length as X and weight as Y
 
-    """ Use two numpy arrays to train a polynomial regression, which allows to calculate the coefficients (b0, b1, b2) as well as a predictions model that can be plotted """ 
+    """ Use two numpy arrays to train a polynomial regression, which allows to create a predictions model that can be plotted """ 
 
     poly = PolynomialFeatures(degree = 2, include_bias = False)
 
@@ -39,6 +41,6 @@ def train_polynomial_model(X, Y): # Use length as X and weight as Y
     X_smooth_poly = poly.transform(X_smooth)
     Y_smooth = model.predict(X_smooth_poly) # Creating smooth predictions model that can be plotted 
 
-    poly_predictions = (X_smooth_poly, Y_smooth)
+    poly_predictions = (X_smooth, Y_smooth)
 
-    return poly_predictions 
+    return poly_predictions
