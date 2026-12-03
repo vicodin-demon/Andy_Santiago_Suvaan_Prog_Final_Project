@@ -26,7 +26,7 @@ def read_func(file):
 
     except FileNotFoundError: 
         print("The file does not exist")
-        return 
+        return [][]
     return x_list,y_list 
 
 def log_data(x): 
@@ -40,3 +40,5 @@ def log_data(x):
     for i in x: 
         value=math.log(i)
         log_list.append(value)
+
+    return log_list
