@@ -29,7 +29,7 @@ def read_func(file):
 
     except FileNotFoundError: 
         print("The file does not exist")
-            return 
+        return 
     return x_list,y_list 
 
 def log_data(x): 
