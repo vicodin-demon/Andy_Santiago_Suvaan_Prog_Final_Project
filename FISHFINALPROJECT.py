@@ -11,13 +11,13 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
             next(content) #Skips header
             for row in content:
                 try:
-                    x=float(row[5])
-                    y=float(row[7])
+                    x=float(row[5]) #Fork length
+                    y=float(row[7]) #weight 
                 except (ValueError): #Skips non-integers
                     continue
                 if x <= 0 or y <= 0: #Skips negative integers
                     continue
-                x_list.append(x)
+                x_list.append(x) 
                 y_list.append(y)
 
     except FileNotFoundError: 
@@ -28,9 +28,9 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
     return x_list,y_list 
 
 
-def log_data(x):
+def log_data(x): #Taking Log of fork length and weight 
 
-    log_list=[]
+    log_list=[] 
     for i in x: 
         value=math.log[i]
         log_list.append(value)
