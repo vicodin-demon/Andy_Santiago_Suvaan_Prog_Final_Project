@@ -1,4 +1,4 @@
-
+import csv
 def prediction_scatter_graph(label_x,label_y,data_optionx,data_optiony_1var,data_optiony_2var):
     """ plot the predicted data as a blue line and the raw data in green in a graph with the proper label y and x and title """
     plt.figure(figsize=(8, 5))
@@ -22,5 +22,27 @@ def do_density_graph(label_x,data):
 
     plt.grid(True)
     plt.show()
-    #t
+
+def output (data,title):
+    with open('output.csv', 'a', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow([title]+data)
+
+def combine_list(list_1,list_2,list_3,list_4):
+    list_total=[list_1,list_2,list_3,list_4]
+    return list_total
+def output(combined_data, title_list):
+    with open('output.csv', 'w', newline='') as file:
+        writer = csv.writer(file,delimiter=(";"))
+
+        writer.writerow(title)
+
+        for i in range(len(data[0])):
+            row = []
+            for j in data:
+                row.append(j[i])
+
+            writer.writerow(row)
+
+
 
