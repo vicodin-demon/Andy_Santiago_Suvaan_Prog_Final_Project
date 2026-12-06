@@ -41,7 +41,7 @@ def output(combined_data, title_list):
             for j in combined_data:  # Extracts the element at the current position from each list
                 row.append(j[i])     # Adds that element to the current row
 
-            writer.writerow(row)     # Writes the completed row into the CSV file
+            writer.writerow(row)     # Writes the completed row into the CSV file.
 
 
 
