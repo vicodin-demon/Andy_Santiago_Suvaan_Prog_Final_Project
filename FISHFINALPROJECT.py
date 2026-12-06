@@ -114,7 +114,7 @@ def combine_list(a,b,c,d):
   
 def output(data, title):
     with open('output.csv', 'w', newline='') as file:
-        writer = csv.writer(file,delimiter=(";"))
+        writer = csv.writer(file,delimiter=(","))
 
         writer.writerow(title)
 
@@ -126,7 +126,6 @@ def output(data, title):
             writer.writerow(row)
 
 def main(): 
-    # length, weight, loglength, logweight 
     length, weight = read_func("Andy_Santiago_Suvaan_Prog_Final_Project/RGCT and Drought.Fish.csv")
     loglength = log_data(length)
     logweight = log_data(weight)
@@ -148,5 +147,6 @@ def main():
     do_density_graph("Weight (g)", WEIGHT)
 
     output_list = combine_list(length, weight, loglength, logweight)
-    output(output_list, "Transformed Data")
+    output(output_list, ["Length", "Weight", "Log Length", "Log Weight"])
+    
 main()
