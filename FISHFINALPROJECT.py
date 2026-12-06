@@ -1,10 +1,95 @@
+import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+import matplotlib.pyplot as plt
+import math 
+import seaborn as sns
 import csv
-def prediction_scatter_graph(label_x,label_y,data_optionx,data_optiony_1var,data_optiony_2var):
-    """ plot the predicted data as a blue line and the raw data in green in a graph with the proper label y and x and title """
+
+def read_func(file): #Reads values from the CSV file, skipping invalid values
+    x_list = [] #Fork Length
+    y_list=[] #Weight
+
+    try:
+        with open(file, "r", newline="") as file:
+            content = csv.reader(file)
+        
+            next(content) #Skips header
+            for row in content:
+                try:
+                    x=float(row[5]) #Fork length
+                    y=float(row[7]) #weight 
+                except (ValueError): #Skips non-integers
+                    continue
+                if x <= 0 or y <= 0: #Skips negative integers
+                    continue
+                x_list.append(x) 
+                y_list.append(y)
+
+    except FileNotFoundError: 
+        print("The file does not exist")
+        return [], []
+    return x_list,y_list 
+
+def log_data(x): #Taking Log of fork length and weight 
+
+    log_list=[] 
+    for i in x: 
+        value=math.log(i)
+        log_list.append(value)
+        
+    return log_list
+
+def prepare(variable): 
+    
+    """ Convert a 1D variable list into a 2D numpy array """
+    
+    Z = np.array(variable)
+    Z = Z.reshape(-1,1)
+    
+    return Z
+
+def train_linear_model(X, Y): # Use log(length) as X and log(weight) as Y
+
+    """ Use two numpy arrays to train a linear regression, which allows to calculate the slope, as well as a predictions model that can be plotted """
+    
+    model = LinearRegression()
+    model.fit(X, Y) # This makes the model learn on X and Y
+
+    m  = float(model.coef_[0][0])
+
+    linear_predictions = model.predict(X) 
+    # Making a predictions model that can be used to plot the linear regression
+
+    return (m,linear_predictions) 
+
+def train_polynomial_model(X, Y): # Use length as X and weight as Y
+
+    """ Use two numpy arrays to train a polynomial regression, which allows to create a predictions model that can be plotted """ 
+
+    poly = PolynomialFeatures(degree = 2, include_bias = False)
+
+    X_poly = poly.fit_transform(X) # Transform linear X data into polynomial X data 
+    
+    model = LinearRegression()
+    model.fit(X_poly, Y) # Fitting poly data in a lin. regression -> model learns a poly regression 
+
+    X_smooth = np.linspace(X.min(), X.max(), 100).reshape(-1, 1)
+    X_smooth_poly = poly.transform(X_smooth)
+    Y_smooth = model.predict(X_smooth_poly) # Creating smooth predictions model that can be plotted 
+
+    poly_predictions = (X_smooth, Y_smooth)
+
+    return poly_predictions
+  
+def prediction_scatter_graph(label_x,label_y, x, y, x_line, y_line):
     plt.figure(figsize=(8, 5))
-    plt.scatter(data_optionx, data_optiony_1var,color="green",label="raw data")#this line scatters the raw data
-    plt.plot(data_optionx,data_optiony_2var,color="blue",label="predicted data")# this line plots the predicted data
-    plt.title(f"{label_y} in function of {label_x}") #this one makes the title using the 2 axis
+    
+    plt.scatter(x, y,color="green", alpha=0.5, label="raw data")
+    plt.plot(x_line, y_line,color="blue",label='predicted data')
+    
+    plt.title(f"{label_y} in function of {label_x}")
+   
     plt.xlabel(label_x)
     plt.ylabel(label_y)
     plt.grid(True)
@@ -23,15 +108,11 @@ def do_density_graph(label_x,data):
     plt.grid(True)
     plt.show()
 
-def output (data,title):
-    with open('output.csv', 'a', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow([title]+data)
-
-def combine_list(list_1,list_2,list_3,list_4):
-    list_total=[list_1,list_2,list_3,list_4]
+def combine_list(a,b,c,d):
+    list_total=[a,b,c,d]
     return list_total
-def output(combined_data, title_list):
+  
+def output(data, title):
     with open('output.csv', 'w', newline='') as file:
         writer = csv.writer(file,delimiter=(";"))
 
@@ -44,5 +125,28 @@ def output(combined_data, title_list):
 
             writer.writerow(row)
 
+def main(): 
+    # length, weight, loglength, logweight 
+    length, weight = read_func("Andy_Santiago_Suvaan_Prog_Final_Project/RGCT and Drought.Fish.csv")
+    loglength = log_data(length)
+    logweight = log_data(weight)
+    
+    LENGTH = prepare(length)
+    WEIGHT = prepare(weight)
+    LOGLENGTH = prepare(loglength)
+    LOGWEIGHT = prepare(logweight)
+    
+    log_slope, log_linear_model = train_linear_model(LOGLENGTH,LOGWEIGHT)
+    normal_slope, normal_linear_model = train_linear_model(LENGTH, WEIGHT)
+    POLY_LENGTH, POLY_WEIGHT = train_polynomial_model(LENGTH, WEIGHT)
+    
+    prediction_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, LOGLENGTH, log_linear_model)
+    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, LENGTH, normal_linear_model)
+    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, POLY_LENGTH, POLY_WEIGHT)
+    
+    do_density_graph("Length (mm)", LENGTH)
+    do_density_graph("Weight (g)", WEIGHT)
 
-
+    output_list = combine_list(length, weight, loglength, logweight)
+    output(output_list, "Transformed Data")
+main()
