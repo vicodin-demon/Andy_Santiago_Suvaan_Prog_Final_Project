@@ -89,23 +89,41 @@ def prediction_scatter_graph(label_x,label_y, x, y, x_line, y_line):
     plt.plot(x_line, y_line,color="blue",label='predicted data')
     
     plt.title(f"{label_y} in function of {label_x}")
-    
+   
     plt.xlabel(label_x)
     plt.ylabel(label_y)
     plt.grid(True)
     plt.legend()
     plt.show()
 
-def do_density_graph(x_var,data):
+def do_density_graph(label_x,data):
+    """ This function helps plot the density graph with proper y and x axis and proper title"""
     plt.figure(figsize=(8, 5))
-    sns.kdeplot(data, fill=True)
+    sns.kdeplot(data, fill=True) #this line plots the density graph and fills the interior
 
-    plt.title(f"Distribution of {x_var}")
-    plt.xlabel(x_var)
+    plt.title(f"Distribution of {label_x}")
+    plt.xlabel(label_x)
     plt.ylabel("Probability density")
 
     plt.grid(True)
-    plt.show() 
+    plt.show()
+
+def combine_list(a,b,c,d):
+    list_total=[a,b,c,d]
+    return list_total
+  
+def output(data, title):
+    with open('output.csv', 'w', newline='') as file:
+        writer = csv.writer(file,delimiter=(";"))
+
+        writer.writerow(title)
+
+        for i in range(len(data[0])):
+            row = []
+            for j in data:
+                row.append(j[i])
+
+            writer.writerow(row)
 
 def main(): 
     # length, weight, loglength, logweight 
@@ -129,5 +147,6 @@ def main():
     do_density_graph("Length (mm)", LENGTH)
     do_density_graph("Weight (g)", WEIGHT)
 
-    ## Output Function ##
+    output_list = combine_list(length, weight, loglength, logweight)
+    output(output_list, "Transformed Data")
 main()
