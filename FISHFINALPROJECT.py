@@ -56,12 +56,10 @@ def train_linear_model(X, Y): # Use log(length) as X and log(weight) as Y
     model = LinearRegression()
     model.fit(X, Y) # This makes the model learn on X and Y
 
-    m  = float(model.coef_[0][0])
-
     linear_predictions = model.predict(X) 
     # Making a predictions model that can be used to plot the linear regression
 
-    return (m,linear_predictions) 
+    return (model,linear_predictions)
 
 def train_polynomial_model(X, Y): # Use length as X and weight as Y
 
@@ -82,11 +80,14 @@ def train_polynomial_model(X, Y): # Use length as X and weight as Y
 
     return poly_predictions
   
-def prediction_scatter_graph(label_x,label_y, x, y, x_line, y_line):
+def prediction_scatter_graph(label_x,label_y, scatter_x, scatter_y, plot_x, plot_y):
+    
+    """ Using Labels, x,y values as well as prediction models, the function creates a graph """
+    
     plt.figure(figsize=(8, 5))
     
-    plt.scatter(x, y,color="green", alpha=0.5, label="raw data")
-    plt.plot(x_line, y_line,color="blue",label='predicted data')
+    plt.scatter(scatter_x, scatter_y,color="green", alpha=0.5, label="raw data")
+    plt.plot(plot_x, plot_y,color="blue",label='predicted data')
     
     plt.title(f"{label_y} in function of {label_x}")
    
@@ -97,7 +98,9 @@ def prediction_scatter_graph(label_x,label_y, x, y, x_line, y_line):
     plt.show()
 
 def do_density_graph(label_x,data):
+
     """ This function helps plot the density graph with proper y and x axis and proper title"""
+    
     plt.figure(figsize=(8, 5))
     sns.kdeplot(data, fill=True) #this line plots the density graph and fills the interior
 
@@ -126,27 +129,47 @@ def output(data, title):
             writer.writerow(row)
 
 def main(): 
+
+    ### READING BLOCK ###
+    
     length, weight = read_func("Andy_Santiago_Suvaan_Prog_Final_Project/RGCT and Drought.Fish.csv")
     loglength = log_data(length)
     logweight = log_data(weight)
+
+    ### Variable Preparation Block ###
     
     LENGTH = prepare(length)
     WEIGHT = prepare(weight)
     LOGLENGTH = prepare(loglength)
     LOGWEIGHT = prepare(logweight)
+
+    ### Regression Block ###
     
-    log_slope, log_linear_model = train_linear_model(LOGLENGTH,LOGWEIGHT)
-    normal_slope, normal_linear_model = train_linear_model(LENGTH, WEIGHT)
+    log_model, log_linear_pred = train_linear_model(LOGLENGTH,LOGWEIGHT)
+    normal_model, normal_linear_pred = train_linear_model(LENGTH, WEIGHT)
     POLY_LENGTH, POLY_WEIGHT = train_polynomial_model(LENGTH, WEIGHT)
+
+    ### Scatter Plot Block ###
     
-    prediction_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, LOGLENGTH, log_linear_model)
-    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, LENGTH, normal_linear_model)
+    prediction_scatter_graph("Log Length (log(mm))", "Log Weight (log(g))", LOGLENGTH, LOGWEIGHT, LOGLENGTH, log_linear_pred)
+    prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, LENGTH, normal_linear_pred)
     prediction_scatter_graph("Length (mm)", "Weight (g)", LENGTH, WEIGHT, POLY_LENGTH, POLY_WEIGHT)
+
+    ### Density Plot Block ###
     
     do_density_graph("Length (mm)", LENGTH)
     do_density_graph("Weight (g)", WEIGHT)
 
+    ### Output File Block ###
+
     output_list = combine_list(length, weight, loglength, logweight)
     output(output_list, ["Length", "Weight", "Log Length", "Log Weight"])
+
+    ### Terminal Output Block ###
+
+    r_squared = log_model.score(LOGLENGTH, LOGWEIGHT)
+    print(f"\n\nUSEFUL DATA:\nlog/log Slope: {log_model.coef_[0][0]}\nlog/log Intercept: {log_model.intercept_[0]}\nlog/log Alpha: {math.exp(log_model.intercept_[0])}\nlog/log R^2: {r_squared}")
     
+
+
 main()
