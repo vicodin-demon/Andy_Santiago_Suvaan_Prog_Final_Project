@@ -23,26 +23,25 @@ def do_density_graph(label_x,data):
     plt.grid(True)
     plt.show()
 
-def output (data,title):
-    with open('output.csv', 'a', newline='') as file:
-        writer = csv.writer(file)
-        writer.writerow([title]+data)
+
 
 def combine_list(list_1,list_2,list_3,list_4):
+    """This function takes multiple lists and combines them all to make a 2-dimensional list."""
     list_total=[list_1,list_2,list_3,list_4]
     return list_total
 def output(combined_data, title_list):
+    """ This function outputs the data in a csv file  each of the data will be deposited into a different column"""
     with open('output.csv', 'w', newline='') as file:
-        writer = csv.writer(file,delimiter=(";"))
+        writer = csv.writer(file)
 
-        writer.writerow(title)
+        writer.writerow(title_list)
 
-        for i in range(len(data[0])):
+        for i in range(len(combined_data[0])):  # Iterates through each position in the lists
             row = []
-            for j in data:
-                row.append(j[i])
+            for j in combined_data:  # Extracts the element at the current position from each list
+                row.append(j[i])     # Adds that element to the current row
 
-            writer.writerow(row)
+            writer.writerow(row)     # Writes the completed row into the CSV file
 
 
 
