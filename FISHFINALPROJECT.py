@@ -7,10 +7,10 @@ import seaborn as sns
 import csv
 
 def read_func(file): 
-    """
-    Read Fork Length and Weight from CSV 
-    Skip header row, read fork length from column 6 and weight from column 8 in each row.     
-    """
+    
+    """ Read Fork Length and Weight from CSV 
+    Skip header row, read fork length from column 6 and weight from column 8 in each row. """
+    
     x_list = [] #Fork Length
     y_list=[] #Weight
 
@@ -37,10 +37,7 @@ def read_func(file):
 
 def log_data(x): 
 
-    """ 
-    Take Natural Logarithm of every value.
-    Used to make Fork Length and Weight relationship linear
-    """
+    """ Take Natural Logarithm of every value. Used to make Fork Length and Weight relationship linear """
 
     log_list=[] 
     for i in x: 
@@ -58,9 +55,10 @@ def prepare(variable):
     
     return Z
 
-def train_linear_model(X, Y): # Use log(length) as X and log(weight) as Y
+def train_linear_model(X, Y):
 
-    """ Use two numpy arrays to train a linear regression, which allows to calculate the slope, as well as a predictions model that can be plotted """
+    """ Use two numpy arrays to train a linear regression
+    Returns predictions that can be plotted and a model that can be used to find coefficients """
     
     model = LinearRegression()
     model.fit(X, Y) # This makes the model learn on X and Y
@@ -68,9 +66,9 @@ def train_linear_model(X, Y): # Use log(length) as X and log(weight) as Y
     linear_predictions = model.predict(X) 
     # Making a predictions model that can be used to plot the linear regression
 
-    return (model,linear_predictions)
+    return (model,linear_predictions) # Return model for later extraction of slope and R^2
 
-def train_polynomial_model(X, Y): # Use length as X and weight as Y
+def train_polynomial_model(X, Y): 
 
     """ Use two numpy arrays to train a polynomial regression, which allows to create a predictions model that can be plotted """ 
 
@@ -91,14 +89,14 @@ def train_polynomial_model(X, Y): # Use length as X and weight as Y
   
 def prediction_scatter_graph(label_x,label_y, scatter_x, scatter_y, plot_x, plot_y):
     
-    """ Using Labels, x,y values as well as prediction models, the function creates a graph """
+    """ Using Labels, x, y values as well as a prediction model, the function creates a graph """
     
     plt.figure(figsize=(8, 5))
     
-    plt.scatter(scatter_x, scatter_y,color="green", alpha=0.5, label="raw data")
-    plt.plot(plot_x, plot_y,color="blue",label='predicted data')
+    plt.scatter(scatter_x, scatter_y,color="green", alpha=0.5, label="Raw Data") 
+    plt.plot(plot_x, plot_y,color="blue",label='Predicted Data')
     
-    plt.title(f"{label_y} in function of {label_x}")
+    plt.title(f"{label_y} in Function of {label_x}")
    
     plt.xlabel(label_x)
     plt.ylabel(label_y)
@@ -108,25 +106,29 @@ def prediction_scatter_graph(label_x,label_y, scatter_x, scatter_y, plot_x, plot
 
 def do_density_graph(label_x,data):
 
-    """ This function helps plot the density graph with proper y and x axis and proper title"""
+    """ Plot the density graph with proper y and x axis and a proper title"""
     
     plt.figure(figsize=(8, 5))
     sns.kdeplot(data, fill=True) #this line plots the density graph and fills the interior
 
     plt.title(f"Distribution of {label_x}")
     plt.xlabel(label_x)
-    plt.ylabel("Probability density")
+    plt.ylabel("Probability Density")
 
     plt.grid(True)
     plt.show()
 
 def combine_list(a,b,c,d):
-        """This function takes multiple lists and combines them all to make a 2-dimensional list."""
+    
+    """ Take multiple lists and combines them all to make a 2-dimensional list """
+    
     list_total=[a,b,c,d]
     return list_total
   
 def output(data, title):
-    """ This function outputs the data in a csv file  each of the data will be deposited into a different column"""
+    
+    """ Output the data in a csv file, where each types of data will be deposited into a different column """
+    
     with open('output.csv', 'w', newline='') as file:
         writer = csv.writer(file,delimiter=(","))
 
@@ -137,7 +139,7 @@ def output(data, title):
             for j in data:  # Extracts the element at the current position from each list
                 row.append(j[i]) # Adds that element to the current row
 
-            writer.writerow(row) # Writes the completed row into the CSV file.
+            writer.writerow(row) # Writes the completed row into the csv file.
 
 def main(): 
 
@@ -180,5 +182,6 @@ def main():
 
     r_squared = log_model.score(LOGLENGTH, LOGWEIGHT)
     print(f"\n\nUSEFUL DATA:\nlog/log Slope: {log_model.coef_[0][0]}\nlog/log Intercept: {log_model.intercept_[0]}\nlog/log Alpha: {math.exp(log_model.intercept_[0])}\nlog/log R^2: {r_squared}")
-    
+
 main()
+
