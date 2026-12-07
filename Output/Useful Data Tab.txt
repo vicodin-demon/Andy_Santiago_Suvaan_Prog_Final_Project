@@ -1,0 +1,5 @@
+USEFUL DATA:
+log/log Slope: 3.0294975794120043
+log/log Intercept: -11.622726619794953
+log/log Alpha: 8.960122853037265e-06
+log/log R^2: 0.9708196285189951
