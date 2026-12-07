@@ -132,7 +132,7 @@ def main():
 
     ### READING BLOCK ###
     
-    length, weight = read_func("Andy_Santiago_Suvaan_Prog_Final_Project/RGCT and Drought.Fish.csv")
+    length, weight = read_func("RGCT and Drought.Fish.csv")
     loglength = log_data(length)
     logweight = log_data(weight)
 
@@ -170,6 +170,4 @@ def main():
     r_squared = log_model.score(LOGLENGTH, LOGWEIGHT)
     print(f"\n\nUSEFUL DATA:\nlog/log Slope: {log_model.coef_[0][0]}\nlog/log Intercept: {log_model.intercept_[0]}\nlog/log Alpha: {math.exp(log_model.intercept_[0])}\nlog/log R^2: {r_squared}")
     
-
-
 main()
