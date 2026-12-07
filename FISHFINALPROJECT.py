@@ -6,7 +6,11 @@ import math
 import seaborn as sns
 import csv
 
-def read_func(file): #Reads values from the CSV file, skipping invalid values
+def read_func(file): 
+    """
+    Read Fork Length and Weight from CSV 
+    Skip header row, read fork length from column 6 and weight from column 8 in each row.     
+    """
     x_list = [] #Fork Length
     y_list=[] #Weight
 
@@ -31,7 +35,12 @@ def read_func(file): #Reads values from the CSV file, skipping invalid values
         return [], []
     return x_list,y_list 
 
-def log_data(x): #Taking Log of fork length and weight 
+def log_data(x): 
+
+    """ 
+    Take Natural Logarithm of every value.
+    Used to make Fork Length and Weight relationship linear
+    """
 
     log_list=[] 
     for i in x: 
